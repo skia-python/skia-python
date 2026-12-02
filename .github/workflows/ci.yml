@@ -19,7 +19,7 @@ jobs:
         arch: [auto64]
         cp: ["cp3{10,11,12,13,14,14t,15,15t}"]
         include:
-          - os: macos-14
+          - os: macos-15
             arch: arm64
             cp: "cp3{10,11,12,13,14,14t,15,15t}"
           - os: ubuntu-22.04-arm
@@ -71,7 +71,7 @@ jobs:
         arch: [auto64]
         cp: ["cp39"]
         include:
-          - os: macos-14
+          - os: macos-15
             arch: arm64
             cp: "cp39"
           - os: ubuntu-22.04-arm
