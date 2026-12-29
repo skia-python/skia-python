@@ -22,6 +22,7 @@ cd skia && \
     bin/gn gen out/Release --args="
 is_official_build=true
 is_trivial_abi=false
+clang_win=\"C:\\Program Files\\LLVM\"
 skia_enable_svg=true
 skia_use_vulkan=true
 skia_use_freetype=true
