@@ -3,7 +3,12 @@ v144.2:
 - Windows builds now use LLVM/Clang to build skia, for substantial
   performance gain. Please edit "scripts/build_Windows.sh" when using
   LLVM/Clang in a non-default install location, or the one optionally
-  bundled with MSVC .
+  bundled with MSVC . Besides slightly larger binaries, the only signs
+  that clang-cl is used are two warnings in skcms:
+
+  clang-cl: warning: unknown argument ignored in clang-cl: '-std=c11' [-Wunknown-argument]
+    modules/skcms/skcms.cc
+    modules/skcms/src/skcms_TransformBaseline.cc
 
 
 v144.1:
