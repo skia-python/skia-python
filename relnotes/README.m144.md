@@ -1,3 +1,11 @@
+v144.2:
+
+- Windows builds now use LLVM/Clang to build skia, for substantial
+  performance gain. Please edit "scripts/build_Windows.sh" when using
+  LLVM/Clang in a non-default install location, or the one optionally
+  bundled with MSVC .
+
+
 v144.1:
 
 - CI: adding Python 3.15 wheels
