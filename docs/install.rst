@@ -72,7 +72,6 @@ For building skia, there are a few compile-time requirements:
   - ``/GR`` flag for ``cl.exe`` (Visual C++)
 
 - ``/MD`` flag must be set for ``cl.exe`` (Visual C++)
-- ``gn`` args should include ``skia_enable_tools = true`` to build ``skia.h`` header.
 
 For detailed Skia build instructions, check `the official page`_.
 
