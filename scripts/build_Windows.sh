@@ -9,6 +9,15 @@ target_cpu="arm64"
     echo "setting ARM64 Windows Skia build"
 fi
 
+# "clang_win" should contain {bin/clang-cl.exe, lib/libclang.lib}. These are
+# the known possibilities:
+#
+#   C:\\Program Files\\LLVM
+#
+#   C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\Llvm\\x64
+#   C:\\Program Files\\Microsoft Visual Studio\\2022\\Enterprise\\VC\\Tools\\Llvm
+#   C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\ARM64'
+#   C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64'
 
 # Build skia
 cd skia && \
@@ -21,6 +30,8 @@ cd skia && \
     python tools/git-sync-deps && \
     bin/gn gen out/Release --args="
 is_official_build=true
+is_trivial_abi=false
+clang_win=\"C:\\Program Files\\LLVM\"
 skia_enable_svg=true
 skia_use_vulkan=true
 skia_use_freetype=true

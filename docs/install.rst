@@ -14,7 +14,7 @@ Supported platforms:
 
 - Linux x86_64, aarch64
 - macOS x86_64, arm64
-- Windows x86_64
+- Windows x86_64, arm64
 
 For Linux platforms, there must be OpenGL and fontconfig installed:
 
@@ -72,7 +72,6 @@ For building skia, there are a few compile-time requirements:
   - ``/GR`` flag for ``cl.exe`` (Visual C++)
 
 - ``/MD`` flag must be set for ``cl.exe`` (Visual C++)
-- ``gn`` args should include ``skia_enable_tools = true`` to build ``skia.h`` header.
 
 For detailed Skia build instructions, check `the official page`_.
 
@@ -115,8 +114,8 @@ relatively new glibc and python 3.
     export PATH="$PWD/depot_tools:$PATH"
     cd skia
     python tools/git-sync-deps
-    bin/gn gen out/Release --args='is_official_build=true skia_enable_tools=true skia_use_system_libjpeg_turbo=false skia_use_system_libwebp=false skia_use_system_libpng=false skia_use_system_icu=false skia_use_system_harfbuzz=false extra_cflags_cc=["-frtti"] extra_ldflags=["-lrt"]'
-    ninja -C out/Release skia skia.h
+    bin/gn gen out/Release --args='is_official_build=true skia_use_system_libjpeg_turbo=false skia_use_system_libwebp=false skia_use_system_libpng=false skia_use_system_icu=false skia_use_system_harfbuzz=false extra_cflags_cc=["-frtti"] extra_ldflags=["-lrt"]'
+    ninja -C out/Release
     cd ..
 
 Then, build the skia python binding. At this point, ``python`` should be set to
@@ -143,8 +142,8 @@ Set up ``PATH`` to the ``depot_tools``, and build skia library.
     export PATH="$PWD/depot_tools:$PATH"
     cd skia
     python3 tools/git-sync-deps
-    bin/gn gen out/Release --args='is_official_build=true skia_enable_tools=true skia_use_system_libjpeg_turbo=false skia_use_system_libwebp=false skia_use_system_libpng=false skia_use_system_icu=false skia_use_system_harfbuzz=false extra_cflags_cc=["-frtti"]'
-    ninja -C out/Release skia skia.h
+    bin/gn gen out/Release --args='is_official_build=true skia_use_system_libjpeg_turbo=false skia_use_system_libwebp=false skia_use_system_libpng=false skia_use_system_icu=false skia_use_system_harfbuzz=false extra_cflags_cc=["-frtti"]'
+    ninja -C out/Release
     cd ..
 
 Then, build the skia-python binding. Here, ``python`` should be set to
@@ -165,7 +164,8 @@ Prerequisites:
 - Python 3 (build time only)
 - Visual C++ version that supports C++17
 
-Windows binary can be built using the generic steps above.
+Windows binary can be built using the generic steps above. However, it is recommended to
+built skia with clang-cl (Adding ``clang_win=\"C:\\Program Files\\LLVM\" is_trivial_abi=false``).
 
 .. code-block:: powershell
 
@@ -173,8 +173,8 @@ Windows binary can be built using the generic steps above.
 
     cd skia
     python tools\git-sync-deps
-    bin\gn gen out\Release --args="is_official_build=true skia_enable_tools=true skia_use_system_libjpeg_turbo=false skia_use_system_libwebp=false skia_use_system_libpng=false skia_use_system_icu=false skia_use_system_harfbuzz=false skia_use_system_expat=false skia_use_system_zlib=false extra_cflags_cc=[\"/GR\", \"/EHsc\", \"/MD\"] target_cpu=\"x86_64\""
-    ninja -C out\Release skia skia.h
+    bin\gn gen out\Release --args="is_official_build=true skia_use_system_libjpeg_turbo=false skia_use_system_libwebp=false skia_use_system_libpng=false skia_use_system_icu=false skia_use_system_harfbuzz=false skia_use_system_expat=false skia_use_system_zlib=false extra_cflags_cc=[\"/GR\", \"/EHsc\", \"/MD\"] target_cpu=\"x86_64\""
+    ninja -C out\Release
     cd ..
 
     python -m pip install pybind11 numpy wheel
